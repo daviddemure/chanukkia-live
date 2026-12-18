@@ -33,8 +33,10 @@ jobs:
           python3 tests/verify_assets.py
       - name: Build and verify
         run: |
-          printf '%s\n' 'platforms;android-36' 'build-tools;36.0.0' > "$RUNNER_TEMP/packages.txt"
-          sdkmanager --package_file="$RUNNER_TEMP/packages.txt"
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          test -r "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/zipalign"
           ./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug assembleRelease bundleRelease
           python3 tests/verify_assets.py app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/bundle/release/app-release.aab
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
