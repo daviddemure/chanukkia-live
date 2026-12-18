@@ -1,0 +1,39 @@
+name: Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17.0.21.1+2'
+      - name: Check wrapper and bundled assets
+        run: |
+          echo 'b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c
+          python3 tests/verify_assets.py
+      - name: Build and verify
+        run: |
+          printf '%s\n' 'platforms;android-36' 'build-tools;36.0.0' > "$RUNNER_TEMP/packages.txt"
+          sdkmanager --package_file="$RUNNER_TEMP/packages.txt"
+          ./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug assembleRelease bundleRelease
+          python3 tests/verify_assets.py app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/bundle/release/app-release.aab
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Browser regression tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/chanukkia-browser"
+          "$RUNNER_TEMP/chanukkia-browser/bin/python" -m pip install playwright==1.66.0
+          "$RUNNER_TEMP/chanukkia-browser/bin/python" tests/browser.py
