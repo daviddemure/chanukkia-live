@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Chanukkia Live</title>
+  <defs>
+    <linearGradient id="background" x2="0.85" y2="1">
+      <stop stop-color="#292553"/>
+      <stop offset="1" stop-color="#121527"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy=".35" r=".57">
+      <stop stop-color="#d47a40" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#d47a40" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x2=".95" y2="1">
+      <stop stop-color="#fae6ae"/>
+      <stop offset=".48" stop-color="#dfae59"/>
+      <stop offset="1" stop-color="#f8d994"/>
+    </linearGradient>
+    <linearGradient id="flame" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/>
+      <stop offset="1" stop-color="#ffac59"/>
+    </linearGradient>
+    <path id="fire" d="M0 -21C7 -12 12 -5 12 3C12 10 7 15 0 15C-7 15 -12 10 -12 3C-12 -4 -6 -11 0 -21Z"/>
+    <path id="candle" d="M-5 0Q0 -3 5 0V47H-5Z"/>
+  </defs>
+  <rect width="512" height="512" fill="url(#background)"/>
+  <rect width="512" height="512" fill="url(#light)"/>
+  <path d="M256 191V385M84 232Q84 372 256 372Q428 372 428 232
+           M127 232Q127 343 256 343Q385 343 385 232
+           M170 232Q170 315 256 315Q342 315 342 232
+           M213 232Q213 286 256 286Q299 286 299 232"
+        fill="none" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M256 380Q248 398 218 404H294Q264 398 256 380ZM208 413H304"
+        fill="url(#metal)" stroke="url(#metal)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M75 232H93M118 232H136M161 232H179M204 232H222M246 191H266M290 232H308M333 232H351M376 232H394M419 232H437"
+        stroke="#f8dd9a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#fff1d1">
+    <use href="#candle" x="84" y="185"/><use href="#candle" x="127" y="185"/><use href="#candle" x="170" y="185"/><use href="#candle" x="213" y="185"/>
+    <use href="#candle" x="256" y="144"/>
+    <use href="#candle" x="299" y="185"/><use href="#candle" x="342" y="185"/><use href="#candle" x="385" y="185"/><use href="#candle" x="428" y="185"/>
+  </g>
+  <g fill="url(#flame)">
+    <use href="#fire" x="84" y="158"/><use href="#fire" x="127" y="158"/><use href="#fire" x="170" y="158"/><use href="#fire" x="213" y="158"/>
+    <use href="#fire" x="256" y="116"/>
+    <use href="#fire" x="299" y="158"/><use href="#fire" x="342" y="158"/><use href="#fire" x="385" y="158"/><use href="#fire" x="428" y="158"/>
+  </g>
+</svg>

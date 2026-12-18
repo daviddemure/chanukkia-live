@@ -1,0 +1,7 @@
+# Lizenzhinweise
+
+- **App-Quellcode.** Lizenz nach Wahl des Projektinhabers `GPL-3.0-only`. Der unveränderte GNU-Lizenztext steht in `LICENSE`.
+- **Launcher- und Store-Icon.** Neuer eigener Vektorentwurf für Chanukkia Live. `artwork/chanukkia-live.svg` ist die bearbeitbare Quelle. Die daraus erzeugten PNGs sowie der Vektor stehen unter [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Der frühere Bildbestand gehört nicht zur Release-APK.
+- **Musik.** Die drei neuen Synthese-Arrangements und Aufnahmen stehen unter [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Die beiden Maoz-Tzur-Fassungen verwenden die traditionelle, in [Idelsohn 1929](https://commons.wikimedia.org/wiki/File:IdelsohnTunes.jpg) dokumentierte Melodie. Erzeugungsquelle unter `tools/audio/render_music.py`.
+- **Hebräische Gebete.** Vier fachlich abgenommene Rezitationen aus eigenen Phonemvorgaben und der integrierten Formantstimme von [eSpeak NG 1.52.0](https://github.com/espeak-ng/espeak-ng/tree/1.52.0). Das Projekt stellt Audiodateien, Aussprachevorgaben und Erzeugungsskript unter GPL-3.0-only bereit. eSpeak NG ist GPL-3.0-or-later und wird lokal zur Erzeugung benutzt. Quellen und Abnahme stehen im [Gebetsaudio-Protokoll](docs/GEBETSAUDIO-FREIGABE.md).
+- **Gradle-Wrapper.** Upstream-Gradle-Wrapper 9.3.1 unter [Apache-2.0](https://github.com/gradle/gradle/blob/v9.3.1/LICENSE). Ordner `gradle/wrapper` und Startskripte behalten ihre Upstream-Lizenz. Testbibliotheken und Buildwerkzeuge werden separat bezogen.

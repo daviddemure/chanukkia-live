@@ -1,0 +1,21 @@
+# Private preparation only. Replace repository URL and commit before submission.
+Categories:
+  - Science & Education
+License: GPL-3.0-only
+SourceCode: REPLACE_WITH_PUBLIC_URL
+IssueTracker: REPLACE_WITH_ISSUES_URL
+RepoType: git
+Repo: REPLACE_WITH_PUBLIC_GIT_URL
+
+Builds:
+  - versionName: 4.8.2
+    versionCode: 28
+    commit: REPLACE_WITH_REVIEWED_COMMIT
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: 4.8.2
+CurrentVersionCode: 28

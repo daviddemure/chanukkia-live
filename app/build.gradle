@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'de.chanukkia'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+
+    defaultConfig {
+        applicationId = 'de.chanukkia.live'
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 28
+        versionName = '4.8.2'
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildTypes {
+        release {
+            crunchPngs = false
+            vcsInfo { include = false }
+        }
+        debug {
+            applicationIdSuffix = '.fdroidtest'
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+    androidResources {
+        noCompress += ['wav', 'm4a']
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+}
+
+// Verify the bundled recordings and launcher icon.
+def verifyMedia = tasks.register('verifyMedia') {
+    def manifest = rootProject.file('tests/assets.sha256')
+    def filesRoot = file('src/main')
+    inputs.file(manifest)
+    doLast {
+        manifest.eachLine { line ->
+            def (expected, path) = line.tokenize()
+            def media = new File(filesRoot, path)
+            if (!media.isFile() || java.security.MessageDigest.getInstance('SHA-256')
+                    .digest(media.bytes).encodeHex().toString() != expected) {
+                throw new GradleException("Missing or modified media: $path. See README.md")
+            }
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn(verifyMedia) }

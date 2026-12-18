@@ -1,0 +1,1 @@
+Nueva aplicación para Android con la interfaz habitual sin conexión en seis idiomas.

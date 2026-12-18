@@ -1,0 +1,96 @@
+"""Run against bundled files in a clean browser context. Never use a personal profile."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+url = (root / "app/src/main/assets/index.html").as_uri()
+out = root / "qa-output"
+out.mkdir(exist_ok=True)
+errors = []
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel=os.getenv("BROWSER_CHANNEL", "chrome"))
+    print("Chrome", browser.version, flush=True)
+    for lang in ("de", "en", "he", "fr", "es", "uk"):
+        p = browser.new_page(locale=lang, viewport={"width": 390, "height": 844},
+                             timezone_id="Europe/Berlin", device_scale_factor=2)
+        p.set_default_timeout(12000)
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.on("request", lambda r: errors.append(r.url) if r.url.startswith("http") else None)
+        p.goto(url)
+        js = p.evaluate
+        assert js("prefs.language") == lang
+        assert js("!!document.querySelector('#audioCredits a[href*=IdelsohnTunes]')")
+        assert js("!!document.querySelector('#audioCredits a[href*=espeak-ng]')")
+        assert js("document.documentElement.dir==='rtl'") == (lang == "he")
+        p.locator("#onboardSkip42").click()
+        assert js("!prefs.locationConfirmed470 && prefs.burn===30 && isPractice470()")
+        assert js("document.querySelectorAll('#candles .candle[aria-label]').length") == 9
+        for tab in js("[...tabs43,'settings']"):
+            js("id=>tab(id)", tab)
+            assert js("id=>!$(id).hidden", tab)
+        js("tab('ritual');prefs.muted=true;prefs.guided=false;night=8;render()")
+        js("for (let i=0;i<9;i++) light()")
+        assert js("state()===9")
+        assert js("Object.keys(JSON.parse(localStorage['chanlive.records'])).length===0")
+        p.screenshot(path=out / f"{lang}-portrait.png")
+        js("reflection470(true)")
+        p.set_viewport_size({"width": 844, "height": 390})
+        p.wait_for_function("landscape.matches && reflectionActive472")
+        assert js("exit470.getAttribute('aria-hidden')==='true'")
+        p.screenshot(path=out / f"{lang}-landscape.png")
+        p.keyboard.press("Escape")
+        assert js("state()===9 && !reflectionActive472")
+        print(lang, "navigation, practice, reflection OK", flush=True)
+        p.close()
+    p = browser.new_page(locale="de", timezone_id="Europe/Berlin")
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    p.goto(url)
+    js = p.evaluate
+    js("closeOnboard();prefs.locationConfirmed470=true;prefs.muted=true;prefs.guided=true;persist()")
+    for n in range(1,9):
+        p.clock.set_fixed_time(f"2026-12-{n+3:02d}T19:00:00Z")
+        p.reload()
+        print("festival", n, js("[key(),auto(),seq()]"), flush=True)
+        assert js("key()") == f"2026:{n}"
+        order = [4] + [8,7,6,5,3,2,1,0][:n][::-1]
+        assert js("seq()") == order
+        js("clickCandle(4);light()")
+        assert js("state()") == 1
+        js("$('confirmPrayer').click()")
+        for candle in order[1:]:
+            js("i=>clickCandle(i)", candle)
+        assert js("state()") == n+1
+        js("$('finishPrayer').click()")
+    p.reload()
+    assert js("state()===9 && Object.keys(records).length===8")
+    js("$('makeBackup42').click()")
+    backup = js("$('backup42').value")
+    js("$('backup42').value='{}';$('restore42').click()")
+    assert js("state()===9")
+    js("s=>{records={};$('backup42').value=s;$('restore42').click()}", backup)
+    assert js("state()===0")
+    js("$('restore42').click()")
+    assert js("state()===9 && Object.keys(records).length===8")
+    print("backup OK", flush=True)
+    js("tab('learning43');prefs.speed=0.5;prefs.repeat=true")
+    for idx in ("0","1","2","post"):
+        js("id=>togglePrayer462('learn:'+id,true)",idx)
+        p.wait_for_function("!practice.paused && practice.currentTime>0 && practice.duration>1",timeout=12000)
+        assert js("practice.loop && practice.playbackRate===0.5")
+        js("stopPrayer()")
+        assert js("practice.paused && practice.currentTime===0")
+    js("tab('ritual');togglePrayer462('ritual:0',false)")
+    p.wait_for_function("!practice.paused && practice.currentTime>0")
+    assert js("practice.playbackRate===1 && !practice.loop")
+    js("practice.currentTime=practice.duration-0.15")
+    p.wait_for_function("playingPrayer462===null")
+    for track in ("maoz-tzur","maoz-ambient","light-meditation"):
+        js("t=>{prefs.track=t+'.m4a';audio.src=prefs.track;prefs.muted=false;start()}",track)
+        p.wait_for_function("!audio.paused && audio.currentTime>0 && audio.duration>1", timeout=12000)
+        js("togglePrayer462('ritual:0',false)")
+        assert js("audio.paused")
+        js("stopPrayer()")
+    print("seven audio files, speed, loop, stop, end, music interruption OK")
+    browser.close()
+    assert not errors, errors

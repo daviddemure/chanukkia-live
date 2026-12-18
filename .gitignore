@@ -1,0 +1,35 @@
+# Lokale und historische Dateien
+/reference/
+/recovered/
+/SHA256SUMS.txt
+/local.properties
+/.gradle/
+**/build/
+.idea/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.der
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+# Aus recovered kopierte Audio- und Bildressourcen erst nach Rechtefreigabe gezielt zum Git-Index hinzufügen
+*.wav
+*.m4a
+*.mp3
+*.ogg
+*.png
+!/fastlane/metadata/android/de-DE/images/phoneScreenshots/*.png
+
+/START-CODEX.txt
+/qa-output/
+/.kotlin/
+__pycache__/
+*.log
