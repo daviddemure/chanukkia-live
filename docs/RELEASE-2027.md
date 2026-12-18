@@ -1,0 +1,21 @@
+# Release-Plan für Chanukka 2027
+
+**Ziel:** Chanukkia Live steht im Dezember 2027 für Android bereit. Der erste Kerzenabend ist am Freitag, 24. Dezember. Chanukka endet am Samstag, 1. Januar 2028 mit Einbruch der Nacht. Angestrebt ist die Verfügbarkeit auf F-Droid bis zum **10. Dezember 2027**. F-Droid entscheidet über Aufnahme und Zeitpunkt. [Hebcal 2027](https://www.hebcal.com/holidays/chanukah-2027)
+
+| Zeitraum | Arbeit | Ergebnis |
+| --- | --- | --- |
+| Dezember 2026 bis Februar 2027 | Regression für Chanukka 2027, einschließlich Freitag, Samstag und Jahreswechsel. Gerätetests für das schwächere Leistungsprofil vorbereiten und Ausgangswerte für eine und neun Flammen im Hoch- und Querformat festhalten. | Automatisierte Kalenderprüfung und nachvollziehbare Leistungsmessung. |
+| März bis April | Die Grafik anhand der Messungen optimieren. TalkBack, große Schrift, reduzierte Bewegung, Tastaturnavigation und hebräische RTL-Darstellung prüfen. Übersetzungen und Lerntexte anhand der Befunde korrigieren. | Reviewfähige Korrekturen mit Tests und Vergleichswerten. |
+| Mai bis 21. Juni | Einen einreichbaren Quellstand prüfen. Öffentliche Entwicklungshistorie, GPL-3.0-only, Medienlizenzen, Datenschutz, sechs Store-Texte und Gerätebilder abgleichen. Zwei saubere Linux-Builds mit fdroidserver vergleichen und das Rezept mit den finalen Metadaten linten. | Geprüftes Quellrevision-Paket und lokaler Einreichungsentwurf. |
+| Juli bis September | Reproduzierbarkeit bei Änderungen nachprüfen. Übertragung lokaler Sicherungen, Update mit gleicher Paket-ID und gleichem Zertifikat sowie Audio und alle acht Abende auf einem physischen Android-Gerät prüfen. Bei freigegebener externer Einreichung Rückfragen von F-Droid bearbeiten. | Bestätigter Android-Teststand und dokumentierte offene Prüfpunkte. |
+| Oktober bis November | Release-Kandidat festlegen und Versionscode erhöhen, falls seit dem Referenzstand eine veröffentlichte Version zu überholen ist. Frische Installation und Update, Offline-Nutzung, Kalender und Ortszeiten, Backup und Wiederherstellung sowie sechs Sprachen abnehmen. | Freigabestand mit Release-Tag, Abschlussprotokoll und sicheren Metadaten. |
+| Bis 10. Dezember | Bei genehmigter Aufnahme den F-Droid-Build, die F-Droid-Signatur und die installierbare Version im offiziellen Client prüfen. Verfügbarkeit und den Starttermin für Chanukka bestätigen. | Verifizierter Veröffentlichungstermin mit Puffer bis zum ersten Abend. |
+
+Die aktive öffentliche Entwicklung wird anhand echter Änderungen, öffentlicher Fehlermeldungen, Tests und der Git-Historie nachvollziehbar gemacht. Der Ausgangsstand wurde am 18. Dezember 2026 öffentlich. Der 21. Juni 2027 ist der geplante Prüftermin für mindestens sechs Monate aktiver öffentlicher Entwicklung. Die Regeln werden im Juni erneut geprüft. [F-Droid-Aufnahmeregeln](https://f-droid.org/docs/Inclusion_Policy/)
+
+## Vorbereitung der Einreichung im Juni
+
+- Paket-ID `de.chanukkia.live`, GPL-3.0-only für den App-Code, dokumentierte Medienlizenzen und F-Droid-eigene Signatur bestätigen.
+- Öffentliche Quellrevision im Rezept festhalten. Den Build aus einem frischen Checkout ohne private Dateien durchführen, Scanner und Metadatenprüfung ausführen und Version, APK-Hash und Reproduktionsumgebung dokumentieren.
+- Datenschutzangaben samt Kontakt, Fastlane-Metadaten und offene Gerätebefunde prüfen.
+- Aus der öffentlichen Historie den Zeitraum und Beispiele tatsächlicher Entwicklungsarbeit zusammenstellen. Einreichungsentwurf und Rezept lokal aufbewahren. Für eine Einreichung ist eine gesonderte Freigabe des Herausgebers erforderlich. [F-Droid-Einreichungsleitfaden](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/)

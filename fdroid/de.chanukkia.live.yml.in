@@ -1,11 +1,11 @@
-# Private preparation only. Replace repository URL and commit before submission.
+# Preparation only. Select the reviewed release version and commit before submission.
 Categories:
   - Science & Education
 License: GPL-3.0-only
-SourceCode: REPLACE_WITH_PUBLIC_URL
-IssueTracker: REPLACE_WITH_ISSUES_URL
+SourceCode: https://github.com/daviddemure/chanukkia-live
+IssueTracker: https://github.com/daviddemure/chanukkia-live/issues
 RepoType: git
-Repo: REPLACE_WITH_PUBLIC_GIT_URL
+Repo: https://github.com/daviddemure/chanukkia-live.git
 
 Builds:
   - versionName: 4.8.2
