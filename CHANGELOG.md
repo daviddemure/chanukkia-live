@@ -1,5 +1,9 @@
 # Versionsverlauf
 
+## Unveröffentlicht
+
+- Wiederaufnahme der vier fachlich abgenommenen Noa-Gebetsrezitationen mit dokumentierter CC-BY-4.0-Namensnennung und vom Herausgeber bestätigter mündlicher Rechteklärung. Modell wird nicht in die APK eingebunden.
+
 ## 4.8.2 · Code 28 · lokaler Release-Kandidat
 
 - Vier fachlich abgenommene Gebetsaufnahmen mit eSpeak NG und dokumentierter Erzeugung.

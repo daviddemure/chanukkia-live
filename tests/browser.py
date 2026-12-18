@@ -22,7 +22,8 @@ with sync_playwright() as pw:
         js = p.evaluate
         assert js("prefs.language") == lang
         assert js("!!document.querySelector('#audioCredits a[href*=IdelsohnTunes]')")
-        assert js("!!document.querySelector('#audioCredits a[href*=espeak-ng]')")
+        assert js("!!document.querySelector('#audioCredits a[href*=piper-he-noa]')")
+        assert js("Array.from(document.querySelectorAll('#audioCredits a')).some(a=>a.href==='https://creativecommons.org/licenses/by/4.0/')")
         assert js("document.documentElement.dir==='rtl'") == (lang == "he")
         p.locator("#onboardSkip42").click()
         assert js("!prefs.locationConfirmed470 && prefs.burn===30 && isPractice470()")
