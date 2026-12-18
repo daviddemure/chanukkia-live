@@ -15,7 +15,7 @@ Chanukkia Live 4.8.2 verwendet die Paket-ID `de.chanukkia.live`, Java 17, Androi
 python3 tests/verify_assets.py app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-Die Debug-App hat die getrennte Paket-ID `de.chanukkia.live.fdroidtest`. Die vorgefertigten Audiodateien gehören zum regulären Checkout. Der Build lädt keine Sprachmodelle. Reproduzierbarkeitsprüfungen liefen lokal mit fdroidserver 2.4.2 unter Debian 13.8 und Eclipse Temurin 17.0.21.1+2.
+Die Debug-App hat die getrennte Paket-ID `de.chanukkia.live.fdroidtest`. Die vorgefertigten Audiodateien gehören zum regulären Checkout. Die vier hebräischen Rezitationen verwenden Piper Hebrew Noa (medium), thewh1teagle, und stehen unter CC BY 4.0. Der Build lädt keine Sprachmodelle. Reproduzierbarkeitsprüfungen liefen lokal mit fdroidserver 2.4.2 unter Debian 13.8 und Eclipse Temurin 17.0.21.1+2.
 
 Der Browser-Regressionslauf benötigt Python, Playwright und Chrome. Start mit `python3 tests/browser.py`.
 
