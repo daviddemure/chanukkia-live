@@ -1,5 +1,6 @@
 """Run against bundled files in a clean browser context. Never use a personal profile."""
 import os
+from datetime import date, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -92,5 +93,39 @@ with sync_playwright() as pw:
         assert js("audio.paused")
         js("stopPrayer()")
     print("seven audio files, speed, loop, stop, end, music interruption OK")
+    festival = browser.new_page(locale="de", timezone_id="Europe/Berlin")
+    festival.on("pageerror", lambda e: errors.append(str(e)))
+    first_night = date(2027, 12, 24)
+    festival.clock.set_fixed_time(f"{first_night.isoformat()}T19:00:00Z")
+    festival.goto(url)
+    festival.evaluate(
+        "closeOnboard();prefs.locationConfirmed470=true;prefs.muted=true;prefs.guided=true;persist()"
+    )
+    for offset in range(8):
+        evening = first_night + timedelta(days=offset)
+        festival.clock.set_fixed_time(f"{evening.isoformat()}T19:00:00Z")
+        festival.reload()
+        night = offset + 1
+        assert festival.evaluate("key()") == f"2027:{night}"
+        assert festival.evaluate("festival43().todayNight") == night
+        assert not festival.evaluate("isPractice470()")
+    assert festival.evaluate(
+        "(()=>{const first=lighting(2027,1), second=lighting(2027,2);"
+        "return first.dow===5 && first.sun!==null && first.at!==null &&"
+        "first.sun-first.at===prefs.offset*60000 && second.dow===6 &&"
+        "second.dark!==null && +second.at===+second.dark})()"
+    )
+    festival.clock.set_fixed_time("2028-01-01T19:00:00Z")
+    festival.reload()
+    assert festival.evaluate("festival43().todayNight") == 0
+    assert festival.evaluate("isPractice470()")
+    assert festival.evaluate("key()") == "practice:2028:1"
+    festival.evaluate("light()")
+    assert festival.evaluate("Object.keys(JSON.parse(localStorage['chanlive.records'])).length") == 0
+    festival.clock.set_fixed_time("2028-01-02T19:00:00Z")
+    festival.reload()
+    assert festival.evaluate("isPractice470()")
+    festival.close()
+    print("Chanukka 2027, Shabbat and the year boundary OK")
     browser.close()
     assert not errors, errors
