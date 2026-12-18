@@ -16,10 +16,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
-        with:
-          distribution: temurin
-          java-version: '17.0.21.1+2'
+      - name: Install verified Temurin JDK
+        run: |
+          jdk_archive="$RUNNER_TEMP/temurin-17.0.21.1+2.tar.gz"
+          jdk_home="$RUNNER_TEMP/chanukkia-jdk"
+          curl --fail --location --retry 3 --output "$jdk_archive" \
+            https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz
+          echo "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  $jdk_archive" | sha256sum --check
+          mkdir -p "$jdk_home"
+          tar --extract --gzip --file "$jdk_archive" --directory "$jdk_home" --strip-components=1
+          echo "JAVA_HOME=$jdk_home" >> "$GITHUB_ENV"
+          echo "$jdk_home/bin" >> "$GITHUB_PATH"
       - name: Check wrapper and bundled assets
         run: |
           echo 'b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c
