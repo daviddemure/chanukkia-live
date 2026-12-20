@@ -103,6 +103,48 @@ Versionszuordnung als Planungsvorschlag ab dem Teststand 5.0.1; keine Festlegung
 
 **Status:** geplant; keine Implementierung, keine neuen Messungen. Detaillierte Performance-Messungen ausdrücklich vertagt.
 
+## Evaluation einer nativen Rendering-Architektur (strategisch P1, operativ P2)
+
+**Anforderung vom 20. Dezember 2026:** Ergebnisoffene Machbarkeitsstudie, ob eine native oder hybride Android-Architektur gegenüber der bestehenden Java/WebView-Anwendung langfristig messbare Vorteile bei Performance, Grafikqualität, Energieeffizienz, Bedienbarkeit und Wartbarkeit bietet. Keine beschlossene Migration. Die bisherige WebView bleibt die produktive Grundlage bis zu einer ausdrücklich genehmigten Architekturentscheidung.
+
+### Vergleichskandidaten
+
+* Optimierte bestehende WebView mit HTML, CSS, JavaScript und SVG als verbindliche Referenz.
+* WebView mit Canvas 2D; WebGL als weiterer Web-Rendering-Kandidat.
+* Kotlin mit Jetpack Compose; native Android-Canvas-Darstellung (zunächst isolierter Kotlin-Prototyp).
+* Weitere GPU-beschleunigte Renderverfahren nur bei nachvollziehbarem Nutzen untersuchen. UI-Architektur und eigentlichen Renderingpfad getrennt bewerten; eine hybride Lösung mit nativem Kerzenrenderer und bestehenden WebView-Ansichten ist ausdrücklich eine Option.
+
+### Meilensteine und Abhängigkeiten
+
+| Meilenstein | Vorgeschlagener Zeitraum | Ergebnis / Voraussetzung |
+| --- | --- | --- |
+| M1: Referenz und Messkonzept | Januar bis April 2027, nachgelagert zur geplanten Startperformance-Messphase | Ausgangsstand und optimierte 5.1.x-WebView vermessen; identische Szenarien und Abnahmekriterien festlegen. |
+| M2: Technische Vorauswahl | April bis Juni 2027, nur bei freien Kapazitäten | Technologien anhand APIs, unterstützter Android-Versionen, Lizenzen, Abhängigkeiten, Buildbarkeit und Entwicklungsaufwand vergleichen; Prototypumfang festlegen. |
+| M3: Isolierter Machbarkeitsprototyp | Juli bis September 2027, sofern F-Droid-Arbeiten nicht beeinträchtigt werden | Kotlin/Android Canvas mit repräsentativer Chanukkia, Flammen, Wachs, Schatten und Sensorik; getrennt von der produktiven App, synthetische Testdaten, keine privaten Medien. Canvas 2D, WebGL oder weitere GPU-Verfahren nur bei begründetem Zusatznutzen prototypisch vertiefen. |
+| M4: Vergleich und Architekturentscheidung | Frühestens Oktober bis November 2027, bei Release-Konflikten nach der Veröffentlichung | Reproduzierbare Benchmarks, visuelle Abnahme, Aufwandsschätzung und dokumentierter Architekturentscheid mit Empfehlung. |
+| M5: Optionale Migration | Frühestens nach Freigabe und stabiler erster Veröffentlichung; mögliche Version 6.0 | Separate Beauftragung, Pilot und Migrationsplan, Datenkompatibilität, Rückfallstrategie und vollständige Regressionstests. Kein verbindlicher Release-Termin. |
+
+Abhängigkeit: Arbeitspaket Startperformance und Splashscreen (insbesondere objektive Messung ab 5.0.3 und Optimierungen in 5.1.x). F-Droid-Vorbereitung, Stabilität, Datenschutz, religiöse Korrektheit und laufende Fehlerbehebung haben Vorrang. Bei Ressourcenknappheit Studienmeilensteine verschieben statt den Veröffentlichungspfad zu gefährden.
+
+### Vergleichsmethodik und Bewertung
+
+* Identischer Funktions- und Darstellungsumfang der Benchmark-Szenarien: eine und neun Flammen, mehrere Modelle und Kulissen, Hoch- und Querformat, Betrachtungsmodus, Windstöße, Sensorbewegung, realistische Wachssimulation sowie dynamische Schatten, Reflexionen und Beleuchtung. Gleichwertige Qualität, Auflösung und Animationsparameter; kein Geschwindigkeitsvorteil durch Detailreduktion.
+* Auf denselben Geräten (einschließlich älterer und leistungsschwächerer Android-Geräte) unter vergleichbaren Bedingungen messen: Kalt- und Warmstart, TTID/TTFD und tatsächliche Nutzbarkeit, FPS und Framezeiten (Median, P95/P99, verfehlte Framebudgets), CPU/GPU, Speicher, Energieverbrauch und thermisches Verhalten. Mehrere Wiederholungen und Messunsicherheit dokumentieren. Startzeiten eines isolierten Renderprototyps nicht mit denen der vollständigen App gleichsetzen; hierfür gleichwertige App-Testhüllen oder getrennte Messgrößen verwenden.
+* Visuell und funktional prüfen: Flammen/Wind, Wachs, Schatten/Licht, Sensorintegration, Modelle/Szenen, Bedienung und Barrierefreiheit (einschließlich RTL), Offline-Nutzung und religiös korrekter Zeremonienablauf. Bestehende Funktionen, Audio, Erinnerungen, Lernmodus, Kalender und Daten müssen bei einer späteren Migration erhalten bleiben.
+* Wartbarkeit, Testbarkeit, Teamkompetenz, Entwicklungs- und langfristige Pflegekosten, APK-Größe, Abhängigkeiten, unterstützte Android-Versionen, freie Lizenzen und reproduzierbare F-Droid-Builds bewerten. Keine unnötigen Abhängigkeiten oder proprietären Pflichtdienste.
+* Vor den Vergleichsmessungen konkrete, gerätebezogene Zielwerte und zulässige Regressionstoleranzen aus der Baseline ableiten und abstimmen. Nutzen muss reproduzierbar, praktisch spürbar und größer als die Messstreuung sein. Ein einzelner FPS-Wert oder das subjektive Gefühl reicht nicht.
+
+### Entscheidungskriterien
+
+1. **WebView beibehalten:** Wenn nach Optimierung kein relevanter und reproduzierbarer Vorteil der Kandidaten besteht oder Migrationskosten und Risiken den Nutzen überwiegen.
+2. **Teilweise native Architektur:** Wenn insbesondere der Renderer von einem relevanten Vorteil profitiert, die übrigen Ansichten aber ohne Funktionsverlust in der WebView verbleiben können.
+3. **Vollständig native Architektur:** Nur bei überzeugendem Gesamtnutzen gegenüber optimierter WebView und Hybridlösung, nachgewiesener visueller und funktionaler Gleichwertigkeit, akzeptabler Wartbarkeit und wirtschaftlich vertretbarem Aufwand.
+4. **Studie vertagen/abbrechen:** Wenn Vergleichbarkeit, Geräteabdeckung, Lizenzkompatibilität oder Kapazität nicht gewährleistet sind.
+
+Jede Migration setzt einen dokumentierten Architekturentscheid (ADR), ausdrückliche Freigabe des Herausgebers, Erhalt von Paket-ID, Einstellungen, Nutzerdaten und Sicherungen, Update- und Rückfallkonzept sowie vollständige Qualitäts- und F-Droid-Freigabeprüfungen voraus. Eine mögliche Version 6.0 ist ein Vorschlag, kein Versprechen und keine Bedingung für die erste F-Droid-Veröffentlichung.
+
+**Status:** geplant; keine Prototypentwicklung, Migration, Messung oder Änderung am Programmcode beauftragt.
+
 ## Vorbereitung der Einreichung im Juni
 
 - Paket-ID `de.chanukkia.live`, GPL-3.0-only für den App-Code, dokumentierte Medienlizenzen und F-Droid-eigene Signatur bestätigen.
