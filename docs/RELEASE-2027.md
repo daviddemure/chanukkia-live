@@ -52,6 +52,17 @@ Akzeptanzkriterien:
 * Hoch- und Querformat, große Schrift, TalkBack, RTL, Touch-Ziele, Kontraste, reduzierte Bewegung und Performance prüfen. Bestehende Funktionen, Einstellungen, Daten und religiöse Inhalte erhalten.
 * Gezielte Nutzertests mit Erstnutzern sowie Regressionstests und Abnahme auf physischen Android-Geräten durchführen.
 
+## Personalisierung: Kerzenfarben (P2, Konzept offen)
+
+**Anforderung vom 20. Dezember 2026:** Die vorhandenen weißen Kerzen sollen durch wählbare Farbvarianten ergänzt werden. Gewünscht sind insbesondere ein schönes dunkles Blau und eine bunte Zusammenstellung mit Rot, Blau, Gelb und Grün.
+
+* Weiß als bisherige Option erhalten; einfarbige und mehrfarbige Varianten gemeinsam mit dem Herausgeber konzipieren.
+* Farbpalette, Farbreihenfolge, weitere Kombinationen, Zuordnung des Schamasch und Standardauswahl vor der Umsetzung abstimmen.
+* Auswahl mit visueller Vorschau in die Einstellungen integrieren. Wachs und Wachstropfen farblich passend darstellen; Flammen, Leuchtermodelle, Lichtwirkung, Zeremonienablauf und Abbrennverhalten unverändert funktionsfähig halten.
+* Darstellung in hellen und dunklen Designs, allen Szenen sowie im Hoch- und Querformat prüfen. Auswahl lokal speichern, Performance und Sichtbarkeit sicherstellen.
+
+Vorgeschlagene Priorität: P2 (optionale visuelle Erweiterung). Konkrete Zielversion und Umsetzung erst nach gemeinsamer Designabstimmung festlegen; Stabilität und F-Droid-Vorbereitung haben Vorrang.
+
 ## Vorbereitung der Einreichung im Juni
 
 - Paket-ID `de.chanukkia.live`, GPL-3.0-only für den App-Code, dokumentierte Medienlizenzen und F-Droid-eigene Signatur bestätigen.
