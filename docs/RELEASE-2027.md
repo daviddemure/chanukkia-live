@@ -13,6 +13,19 @@
 
 Die aktive öffentliche Entwicklung wird anhand echter Änderungen, öffentlicher Fehlermeldungen, Tests und der Git-Historie nachvollziehbar gemacht. Der Ausgangsstand wurde am 18. Dezember 2026 öffentlich. Der 21. Juni 2027 ist der geplante Prüftermin für mindestens sechs Monate aktiver öffentlicher Entwicklung. Die Regeln werden im Juni erneut geprüft. [F-Droid-Aufnahmeregeln](https://f-droid.org/docs/Inclusion_Policy/)
 
+## Internationalisierung: sprachgerechte Lautschrift (P1)
+
+**Anforderung vom 20. Dezember 2026:** Die drei Brachot und HaNerot Halalu erhalten jeweils eine an die Lesekonventionen der unterstützten Oberflächensprache angepasste Aussprachehilfe. Die bisher vorhandene ukrainische kyrillische Fassung wird dabei ebenfalls fachlich überprüft. Für Hebräisch bleibt der Originaltext maßgeblich; die optionale Umschrift muss verständlich und konsistent sein.
+
+**Zieltermin:** März bis April 2027, vor der Vorbereitung der F-Droid-Einreichung.
+
+Akzeptanzkriterien:
+* Deutsch, Englisch, Französisch, Spanisch und Ukrainisch nutzen jeweils geeignete Schreibkonventionen für die hebräischen Laute; die hebräische Ansicht verwendet den Originaltext und bei Bedarf eine konsistente optionale Umschrift.
+* Alle vier Gebete stimmen in Zeremonie und Lernmodus überein; Sprachwechsel aktualisieren auch die Lautschrift.
+* Wortlaut und tatsächliche hebräische Aussprache bleiben unverändert. Keine Änderung der bestehenden Audioaufnahmen.
+* Prüfung der Lautschrift und Verständlichkeit anhand der hebräischen Originaltexte und der Aufnahmen, unter Einbeziehung sprachkundiger Personen. Automatisierte Regressionstests sichern die Darstellung und den Sprachwechsel.
+* Eine einheitliche Konvention pro Sprache wird dokumentiert, unabhängig vom ausgewählten Standort; weitere regionale Varianten und Minhagim bleiben spätere Optionen.
+
 ## Vorbereitung der Einreichung im Juni
 
 - Paket-ID `de.chanukkia.live`, GPL-3.0-only für den App-Code, dokumentierte Medienlizenzen und F-Droid-eigene Signatur bestätigen.
