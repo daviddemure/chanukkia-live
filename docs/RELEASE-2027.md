@@ -40,7 +40,7 @@ Akzeptanzkriterien:
 
 ## UI/UX und Informationsarchitektur (P1)
 
-**Anforderung vom 20. Dezember 2026:** Die in der UI/UX-Besprechung vorgeschlagene Überarbeitung der visuellen Gestaltung und Organisation soll die App insbesondere für Erstnutzer leichter verständlich machen. Vorgeschlagene Zielversion: 5.0.0; Umsetzung mit anschließender Qualitätsprüfung vor der F-Droid-Vorbereitung.
+**Anforderung vom 20. Dezember 2026:** Die in der UI/UX-Besprechung vorgeschlagene Überarbeitung der visuellen Gestaltung und Organisation soll die App insbesondere für Erstnutzer leichter verständlich machen. Die Überarbeitung ist in den privaten Testversionen 5.0.0 und 5.0.1 weitgehend umgesetzt. Die vollständige Geräte- und Erstnutzerabnahme bleibt vor der F-Droid-Vorbereitung erforderlich.
 
 Akzeptanzkriterien:
 * Hauptnavigation mit Chanukkia, Lernen, Kalender und Wissen beibehalten; Einstellungen und Musik separat erreichbar.
@@ -51,6 +51,13 @@ Akzeptanzkriterien:
 * Lernbereich kompakt strukturieren: Stimme, Tradition, Tempo, Wiederholung, Play/Stop und Textansichten (Hebräisch, Lautschrift, Übersetzung) klar anordnen.
 * Hoch- und Querformat, große Schrift, TalkBack, RTL, Touch-Ziele, Kontraste, reduzierte Bewegung und Performance prüfen. Bestehende Funktionen, Einstellungen, Daten und religiöse Inhalte erhalten.
 * Gezielte Nutzertests mit Erstnutzern sowie Regressionstests und Abnahme auf physischen Android-Geräten durchführen.
+
+### Umsetzungsstand am 20. Dezember 2026
+
+* 5.0.0 (Code 39): neun Einstellungskategorien, visuelle Auswahlkarten für vier Designs, fünf Leuchtermodelle und vier Szenerien, überspringbares Onboarding, Einsteigerhinweise und unabhängige Lerntextfilter umgesetzt.
+* 5.0.1 (Code 40): optionale kompakte Navigation unter Darstellung. Standardmäßig bleibt die untere Leiste sichtbar. Bei aktivierter Option öffnet eine kleine Drei-Punkte-Schaltfläche vorübergehend die vier vorhandenen Tabs. Auswahl, Außenberührung und Zurück schließen die Leiste; im Querformat und Betrachtungsmodus bleibt die Navigation ausgeblendet. Einstellung wird lokal gespeichert und gesichert.
+* Laut lokalem QA-Protokoll: Browserregressionen einschließlich sechs Sprachen und acht Festabenden, sechs JVM-Tests, Debug-Build, Lint, Medien- und APK-Prüfung bestanden. Der Herausgeber meldet für 5.0.0 keine gefundenen Fehler. Systematische Geräteabnahme für 5.0.1, TalkBack, Android-Schriftgröße, Rotation und Erstnutzerziel stehen aus.
+* Status: private Entwicklungsversion 5.0.1, kein öffentlicher App-Release. Der öffentlich baubare Quellstand bleibt 4.8.2, bis Änderungen und Medien für einen bereinigten öffentlichen Checkout geprüft sind. Sprachgerechte Lautschrift, Niederländisch und Kerzenfarben bleiben eigenständige offene Aufgaben.
 
 ## Personalisierung: Kerzenfarben (P2, Konzept offen)
 
