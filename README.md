@@ -6,6 +6,8 @@ Chanukkia Live begleitet die acht Chanukka-Abende mit einer virtuellen Chanukkia
 
 Der [Release-Plan für Chanukka 2027](docs/RELEASE-2027.md) enthält den Entwicklungsfahrplan und die Vorbereitung für F-Droid.
 
+**Entwicklungsstand (20. Dezember 2026):** Der neueste private Teststand ist 5.0.1 (Code 40) mit überarbeiteter Benutzerführung und optional kompakter Navigation. Der öffentliche Quellstand ist weiterhin 4.8.2. Fortschritt und ausstehende Abnahmen sind im [Versionsverlauf](CHANGELOG.md) und im Release-Plan dokumentiert. Die privaten Test-APKs sind keine öffentlichen Releases.
+
 ## Lokal bauen
 
 Chanukkia Live 4.8.2 verwendet die Paket-ID `de.chanukkia.live`, Java 17, Android-Plattform 36 und Build Tools 36.0.0. Der mitgelieferte Gradle-Wrapper verwendet Gradle 9.3.1 mit Android Gradle Plugin 9.1.1.
