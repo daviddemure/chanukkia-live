@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | Dezember 2026 bis Februar 2027 | Regression für Chanukka 2027, einschließlich Freitag, Samstag und Jahreswechsel. Gerätetests für das schwächere Leistungsprofil vorbereiten und Ausgangswerte für eine und neun Flammen im Hoch- und Querformat festhalten. | Automatisierte Kalenderprüfung und nachvollziehbare Leistungsmessung. |
 | März bis April | Die Grafik anhand der Messungen optimieren. TalkBack, große Schrift, reduzierte Bewegung, Tastaturnavigation und hebräische RTL-Darstellung prüfen. Übersetzungen und Lerntexte anhand der Befunde korrigieren. | Reviewfähige Korrekturen mit Tests und Vergleichswerten. |
-| Mai bis 21. Juni | Einen einreichbaren Quellstand prüfen. Öffentliche Entwicklungshistorie, GPL-3.0-only, Medienlizenzen, Datenschutz, sechs Store-Texte und Gerätebilder abgleichen. Zwei saubere Linux-Builds mit fdroidserver vergleichen und das Rezept mit den finalen Metadaten linten. | Geprüftes Quellrevision-Paket und lokaler Einreichungsentwurf. |
+| Mai bis 21. Juni | Einen einreichbaren Quellstand prüfen. Öffentliche Entwicklungshistorie, GPL-3.0-only, Medienlizenzen, Datenschutz, Store-Texte für sieben Sprachen und Gerätebilder abgleichen. Zwei saubere Linux-Builds mit fdroidserver vergleichen und das Rezept mit den finalen Metadaten linten. | Geprüftes Quellrevision-Paket und lokaler Einreichungsentwurf. |
 | Juli bis September | Reproduzierbarkeit bei Änderungen nachprüfen. Übertragung lokaler Sicherungen, Update mit gleicher Paket-ID und gleichem Zertifikat sowie Audio und alle acht Abende auf einem physischen Android-Gerät prüfen. Bei freigegebener externer Einreichung Rückfragen von F-Droid bearbeiten. | Bestätigter Android-Teststand und dokumentierte offene Prüfpunkte. |
-| Oktober bis November | Release-Kandidat festlegen und Versionscode erhöhen, falls seit dem Referenzstand eine veröffentlichte Version zu überholen ist. Frische Installation und Update, Offline-Nutzung, Kalender und Ortszeiten, Backup und Wiederherstellung sowie sechs Sprachen abnehmen. | Freigabestand mit Release-Tag, Abschlussprotokoll und sicheren Metadaten. |
+| Oktober bis November | Release-Kandidat festlegen und Versionscode erhöhen, falls seit dem Referenzstand eine veröffentlichte Version zu überholen ist. Frische Installation und Update, Offline-Nutzung, Kalender und Ortszeiten, Backup und Wiederherstellung sowie sieben Sprachen abnehmen. | Freigabestand mit Release-Tag, Abschlussprotokoll und sicheren Metadaten. |
 | Bis 10. Dezember | Bei genehmigter Aufnahme den F-Droid-Build, die F-Droid-Signatur und die installierbare Version im offiziellen Client prüfen. Verfügbarkeit und den Starttermin für Chanukka bestätigen. | Verifizierter Veröffentlichungstermin mit Puffer bis zum ersten Abend. |
 
 Die aktive öffentliche Entwicklung wird anhand echter Änderungen, öffentlicher Fehlermeldungen, Tests und der Git-Historie nachvollziehbar gemacht. Der Ausgangsstand wurde am 18. Dezember 2026 öffentlich. Der 21. Juni 2027 ist der geplante Prüftermin für mindestens sechs Monate aktiver öffentlicher Entwicklung. Die Regeln werden im Juni erneut geprüft. [F-Droid-Aufnahmeregeln](https://f-droid.org/docs/Inclusion_Policy/)
@@ -20,11 +20,23 @@ Die aktive öffentliche Entwicklung wird anhand echter Änderungen, öffentliche
 **Zieltermin:** März bis April 2027, vor der Vorbereitung der F-Droid-Einreichung.
 
 Akzeptanzkriterien:
-* Deutsch, Englisch, Französisch, Spanisch und Ukrainisch nutzen jeweils geeignete Schreibkonventionen für die hebräischen Laute; die hebräische Ansicht verwendet den Originaltext und bei Bedarf eine konsistente optionale Umschrift.
+* Deutsch, Englisch, Französisch, Spanisch, Ukrainisch und Niederländisch nutzen jeweils geeignete Schreibkonventionen für die hebräischen Laute; die hebräische Ansicht verwendet den Originaltext und bei Bedarf eine konsistente optionale Umschrift.
 * Alle vier Gebete stimmen in Zeremonie und Lernmodus überein; Sprachwechsel aktualisieren auch die Lautschrift.
 * Wortlaut und tatsächliche hebräische Aussprache bleiben unverändert. Keine Änderung der bestehenden Audioaufnahmen.
 * Prüfung der Lautschrift und Verständlichkeit anhand der hebräischen Originaltexte und der Aufnahmen, unter Einbeziehung sprachkundiger Personen. Automatisierte Regressionstests sichern die Darstellung und den Sprachwechsel.
 * Eine einheitliche Konvention pro Sprache wird dokumentiert, unabhängig vom ausgewählten Standort; weitere regionale Varianten und Minhagim bleiben spätere Optionen.
+
+## Internationalisierung: Niederländisch (P1)
+
+**Anforderung vom 20. Dezember 2026:** Niederländisch (Sprachcode `nl`) wird als siebte vollständig unterstützte Sprache ergänzt.
+
+**Zieltermin:** März bis April 2027, gemeinsam mit der sprachgerechten Lautschrift.
+
+Akzeptanzkriterien:
+* Niederländisch ist im Sprachmenü und bei niederländischer Systemsprache verfügbar.
+* Vollständige Lokalisierung aller Ansichten, Einstellungen, des Lern- und Zeremonienmodus, der Wissensinhalte, Kalender- und Datumsdarstellung, Erinnerungen, Hinweise und Fehlermeldungen.
+* Niederländische Übersetzungen der drei Brachot und HaNerot Halalu sowie eigene niederländische Aussprachehilfen; hebräische Originaltexte und Audioaufnahmen bleiben unverändert.
+* Niederländische F-Droid-Metadaten und Store-Beschreibung vorbereiten. Sprachliche und fachliche Abnahme sowie automatisierte Regressionstests für alle sieben Sprachen.
 
 ## Vorbereitung der Einreichung im Juni
 
