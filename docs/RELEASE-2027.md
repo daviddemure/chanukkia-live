@@ -5,7 +5,7 @@
 | Zeitraum | Arbeit | Ergebnis |
 | --- | --- | --- |
 | Dezember 2026 bis Februar 2027 | Regression für Chanukka 2027, einschließlich Freitag, Samstag und Jahreswechsel. Gerätetests für das schwächere Leistungsprofil vorbereiten und Ausgangswerte für eine und neun Flammen im Hoch- und Querformat festhalten. | Automatisierte Kalenderprüfung und nachvollziehbare Leistungsmessung. |
-| März bis April | Die Grafik anhand der Messungen optimieren. TalkBack, große Schrift, reduzierte Bewegung, Tastaturnavigation und hebräische RTL-Darstellung prüfen. Übersetzungen und Lerntexte anhand der Befunde korrigieren. | Reviewfähige Korrekturen mit Tests und Vergleichswerten. |
+| März bis April | Die Grafik anhand der Messungen optimieren. TalkBack, große Schrift, reduzierte Bewegung, Tastaturnavigation und hebräische RTL-Darstellung prüfen. Übersetzungen und Lerntexte anhand der Befunde korrigieren; Benutzerführung, Informationsarchitektur und Onboarding optimieren und abnehmen. | Reviewfähige Korrekturen mit Tests und Vergleichswerten. |
 | Mai bis 21. Juni | Einen einreichbaren Quellstand prüfen. Öffentliche Entwicklungshistorie, GPL-3.0-only, Medienlizenzen, Datenschutz, Store-Texte für sieben Sprachen und Gerätebilder abgleichen. Zwei saubere Linux-Builds mit fdroidserver vergleichen und das Rezept mit den finalen Metadaten linten. | Geprüftes Quellrevision-Paket und lokaler Einreichungsentwurf. |
 | Juli bis September | Reproduzierbarkeit bei Änderungen nachprüfen. Übertragung lokaler Sicherungen, Update mit gleicher Paket-ID und gleichem Zertifikat sowie Audio und alle acht Abende auf einem physischen Android-Gerät prüfen. Bei freigegebener externer Einreichung Rückfragen von F-Droid bearbeiten. | Bestätigter Android-Teststand und dokumentierte offene Prüfpunkte. |
 | Oktober bis November | Release-Kandidat festlegen und Versionscode erhöhen, falls seit dem Referenzstand eine veröffentlichte Version zu überholen ist. Frische Installation und Update, Offline-Nutzung, Kalender und Ortszeiten, Backup und Wiederherstellung sowie sieben Sprachen abnehmen. | Freigabestand mit Release-Tag, Abschlussprotokoll und sicheren Metadaten. |
@@ -37,6 +37,20 @@ Akzeptanzkriterien:
 * Vollständige Lokalisierung aller Ansichten, Einstellungen, des Lern- und Zeremonienmodus, der Wissensinhalte, Kalender- und Datumsdarstellung, Erinnerungen, Hinweise und Fehlermeldungen.
 * Niederländische Übersetzungen der drei Brachot und HaNerot Halalu sowie eigene niederländische Aussprachehilfen; hebräische Originaltexte und Audioaufnahmen bleiben unverändert.
 * Niederländische F-Droid-Metadaten und Store-Beschreibung vorbereiten. Sprachliche und fachliche Abnahme sowie automatisierte Regressionstests für alle sieben Sprachen.
+
+## UI/UX und Informationsarchitektur (P1)
+
+**Anforderung vom 20. Dezember 2026:** Die in der UI/UX-Besprechung vorgeschlagene Überarbeitung der visuellen Gestaltung und Organisation soll die App insbesondere für Erstnutzer leichter verständlich machen. Vorgeschlagene Zielversion: 5.0.0; Umsetzung mit anschließender Qualitätsprüfung vor der F-Droid-Vorbereitung.
+
+Akzeptanzkriterien:
+* Hauptnavigation mit Chanukkia, Lernen, Kalender und Wissen beibehalten; Einstellungen und Musik separat erreichbar.
+* Einstellungen in Darstellung, Kerzen und Zeremonie, Animation und Betrachtung, Gebete und Traditionen, Standort und Kalender, Erinnerungen, Allgemein, Datensicherung und Über die App gliedern. Bewegungssensoren und dynamische Schatten unter Animation statt Standort einordnen.
+* Leuchtermodelle, Szenen und Farbschemata mit grafischen Vorschaukarten samt eindeutiger Auswahlmarkierung statt unübersichtlicher Dropdowns anbieten. Minimalistische Darstellung und dunkles Standarddesign erhalten.
+* Onboarding auf Willkommen und Sprachauswahl, freiwilligen Standort und Abschluss reduzieren. Ziel für einen Erstnutzer: erste virtuelle Kerze innerhalb von 30 Sekunden bei überspringbaren optionalen Schritten.
+* Bei der ersten Zündung Schamasch und Brachot kontextbezogen erklären; Hilfe deaktivierbar gestalten. Den Betrachtungsmodus verständlich einführen.
+* Lernbereich kompakt strukturieren: Stimme, Tradition, Tempo, Wiederholung, Play/Stop und Textansichten (Hebräisch, Lautschrift, Übersetzung) klar anordnen.
+* Hoch- und Querformat, große Schrift, TalkBack, RTL, Touch-Ziele, Kontraste, reduzierte Bewegung und Performance prüfen. Bestehende Funktionen, Einstellungen, Daten und religiöse Inhalte erhalten.
+* Gezielte Nutzertests mit Erstnutzern sowie Regressionstests und Abnahme auf physischen Android-Geräten durchführen.
 
 ## Vorbereitung der Einreichung im Juni
 
