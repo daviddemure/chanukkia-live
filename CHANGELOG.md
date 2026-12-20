@@ -1,5 +1,21 @@
 # Versionsverlauf
 
+Die folgenden Einträge dokumentieren private Entwicklungsstände. Sie sind keine veröffentlichten Releases und nicht im öffentlichen Quellstand 4.8.2 enthalten.
+
+## 5.0.1 (Code 40), privater Navigationstest
+
+* Unter Darstellung optional ausblendbare untere Navigationsleiste; standardmäßig bleibt sie sichtbar. Eine Drei-Punkte-Schaltfläche öffnet die bestehenden vier Tabs temporär. Auswahl, Außenberührung, Escape und Zurück schließen die Leiste.
+* Im Querformat und Betrachtungsmodus bleiben Leiste und Schaltfläche ausgeblendet. Lokale Speicherung und Sicherung, sechs Sprachen einschließlich RTL.
+* Laut lokalem QA-Protokoll Browserregressionen, sechs JVM-Tests, Debug-Build, Lint, Medienprüfung und APK-Prüfung bestanden. Physische Geräteabnahme und TalkBack stehen aus.
+
+## 5.0.0 (Code 39), privater UX-Teststand
+
+* Neun Einstellungskategorien, übersichtlichere Suche, grafische Auswahlkarten für Designs, Leuchter und Szenerien.
+* Überspringbare dreistufige Ersteinrichtung mit freiwilligem Standort, Einsteigerhinweise und Erklärung des Betrachtungsmodus.
+* Lerntextfilter für Hebräisch, Lautschrift und Übersetzung; vorhandene Audiofunktionen erhalten.
+* Browser- und Buildtests laut lokalem QA-Protokoll bestanden. Der Herausgeber meldet keine gefundenen Fehler; systematische Erstnutzer- und Barrierefreiheitsabnahme offen.
+
+
 ## 4.8.2 · Code 28 · lokaler Release-Kandidat
 
 - Vier fachlich abgenommene Gebetsaufnahmen mit eSpeak NG und dokumentierter Erzeugung.
