@@ -4,8 +4,8 @@
 
 | Zeitraum | Arbeit | Ergebnis |
 | --- | --- | --- |
-| Dezember 2026 bis Februar 2027 | Regression für Chanukka 2027, einschließlich Freitag, Samstag und Jahreswechsel. Gerätetests für das schwächere Leistungsprofil vorbereiten und Ausgangswerte für eine und neun Flammen im Hoch- und Querformat festhalten. | Automatisierte Kalenderprüfung und nachvollziehbare Leistungsmessung. |
-| März bis April | Die Grafik anhand der Messungen optimieren. TalkBack, große Schrift, reduzierte Bewegung, Tastaturnavigation und hebräische RTL-Darstellung prüfen. Übersetzungen und Lerntexte anhand der Befunde korrigieren; Benutzerführung, Informationsarchitektur und Onboarding optimieren und abnehmen. | Reviewfähige Korrekturen mit Tests und Vergleichswerten. |
+| Dezember 2026 bis Februar 2027 | Regression für Chanukka 2027, einschließlich Freitag, Samstag und Jahreswechsel. Gerätetests für das schwächere Leistungsprofil vorbereiten und Ausgangswerte für eine und neun Flammen im Hoch- und Querformat festhalten. Nativen Splashscreen kurzfristig umsetzen; spätere Kaltstartmessung vorbereiten. | Automatisierte Kalenderprüfung und nachvollziehbare Leistungsmessung. |
+| März bis April | Die Grafik und den Startvorgang anhand der Messungen optimieren. TalkBack, große Schrift, reduzierte Bewegung, Tastaturnavigation und hebräische RTL-Darstellung prüfen. Übersetzungen und Lerntexte anhand der Befunde korrigieren; Benutzerführung, Informationsarchitektur und Onboarding optimieren und abnehmen. | Reviewfähige Korrekturen mit Tests und Vergleichswerten. |
 | Mai bis 21. Juni | Einen einreichbaren Quellstand prüfen. Öffentliche Entwicklungshistorie, GPL-3.0-only, Medienlizenzen, Datenschutz, Store-Texte für sieben Sprachen und Gerätebilder abgleichen. Zwei saubere Linux-Builds mit fdroidserver vergleichen und das Rezept mit den finalen Metadaten linten. | Geprüftes Quellrevision-Paket und lokaler Einreichungsentwurf. |
 | Juli bis September | Reproduzierbarkeit bei Änderungen nachprüfen. Übertragung lokaler Sicherungen, Update mit gleicher Paket-ID und gleichem Zertifikat sowie Audio und alle acht Abende auf einem physischen Android-Gerät prüfen. Bei freigegebener externer Einreichung Rückfragen von F-Droid bearbeiten. | Bestätigter Android-Teststand und dokumentierte offene Prüfpunkte. |
 | Oktober bis November | Release-Kandidat festlegen und Versionscode erhöhen, falls seit dem Referenzstand eine veröffentlichte Version zu überholen ist. Frische Installation und Update, Offline-Nutzung, Kalender und Ortszeiten, Backup und Wiederherstellung sowie sieben Sprachen abnehmen. | Freigabestand mit Release-Tag, Abschlussprotokoll und sicheren Metadaten. |
@@ -69,6 +69,39 @@ Akzeptanzkriterien:
 * Darstellung in hellen und dunklen Designs, allen Szenen sowie im Hoch- und Querformat prüfen. Auswahl lokal speichern, Performance und Sichtbarkeit sicherstellen.
 
 Vorgeschlagene Priorität: P2 (optionale visuelle Erweiterung). Konkrete Zielversion und Umsetzung erst nach gemeinsamer Designabstimmung festlegen; Stabilität und F-Droid-Vorbereitung haben Vorrang.
+
+## Startperformance und Splashscreen (P1/P2)
+
+**Anforderung vom 20. Dezember 2026:** Beim Kaltstart des privaten Teststands 5.0.1 ist der schrittweise Aufbau der Benutzeroberfläche nach Beobachtung des Herausgebers ungefähr 0,5 Sekunden sichtbar. Dies ist eine subjektive Schätzung, kein Messwert. Ziel sind ein optisch hochwertiger Start und eine tatsächlich schnellere, ressourcenschonende Initialisierung.
+
+### Vorgeschlagene Zielversionen und Prioritäten
+
+| Arbeitspaket | Priorität | Aufwand (geschätzt) | Zielversion |
+| --- | --- | --- | --- |
+| Nativer Android-Splashscreen | P1 (hoch) | Gering | 5.0.2 |
+| Sanfter Übergang zur fertigen Hauptansicht | P1 (hoch) | Gering | 5.0.2 |
+| Kaltstartmessungen und Ursachenanalyse | P1 (hoch) | Mittel | 5.0.3 (Messphase, kein eigener Release nötig) |
+| Renderingoptimierung und Priorisierung der Hauptansicht | P1 (hoch) | Mittel | 5.1.0 |
+| Bedarfsgerechte Initialisierung | P2 (mittel) | Mittel | 5.1.0 |
+| Weiterführende WebView-Optimierung | P2 (mittel) | Mittel | 5.1.1, sofern Messbefunde dies rechtfertigen |
+
+Versionszuordnung als Planungsvorschlag ab dem Teststand 5.0.1; keine Festlegung anderer Arbeitspakete auf diese Versionsnummern. Splashscreen kurzfristig in der nächsten regulären Entwicklungsversion, Messphase zu einem späteren Zeitpunkt, technische Optimierung erst nach Baseline und Ursachenanalyse, möglichst bis April 2027 vor der F-Droid-Vorbereitung.
+
+### 5.0.2: kurzfristige visuelle Verbesserung
+
+* Nativer Android-Splashscreen mit dunklem Hintergrund passend zum Standarddesign, zentriertem vorhandenem App-Symbol und warmen goldenen Akzenten.
+* Kurzer sanfter Übergang erst bei stabil dargestellter Hauptansicht beziehungsweise tatsächlichem Onboarding bei Erstinstallation; keine sichtbare Abfolge einzelner UI-Elemente, kein weißer Zwischenbildschirm.
+* Keine feste Wartezeit, künstliche Verlängerung, zusätzliche Hintergrundprozesse oder unnötige Abhängigkeiten. Reduzierte Bewegung berücksichtigen. Kompatibilität mit den unterstützten Android-Versionen und sicherer Rückfall bei Ladefehlern prüfen.
+* Sichtprüfung bei Kalt- und Warmstart, Erstinstallation, Update, Wiederaufnahme und Rotation; keine detaillierte Performance-Messung in dieser kurzfristigen Umsetzung. Teststand 5.0.1 als spätere Vergleichsbasis erhalten.
+
+### Spätere Messphase und technische Optimierungen
+
+* 5.0.3: reproduzierbare Kaltstartmessungen auf unterschiedlichen physischen Android-Geräten (auch schwächerem Gerät); Vergleich von 5.0.1 und Splashscreen-Stand. TTID (Time to Initial Display) und TTFD (Time to Full Display) erfassen, tatsächliche Nutzbarkeit der Hauptansicht separat nachweisen; Splashscreen darf Werte nicht bloß optisch kaschieren. Messbedingungen, Wiederholungen und Streuung dokumentieren; tatsächliche und wahrgenommene Performance getrennt bewerten.
+* 5.1.0: redundante Renderingvorgänge nach Profiling vermeiden; sichtbare Hauptansicht priorisieren. Kalender, Wissensbereich, Einstellungen und Audiodateien bedarfsgerecht initialisieren beziehungsweise laden. Kerzenanimationen und Bewegungssensoren effizient und lebenszyklusgerecht initialisieren. Erinnerungen, gespeicherte Einstellungen sowie erforderliche Daten dürfen nicht verzögert oder beeinträchtigt werden.
+* 5.1.1: WebView-Start anhand der Messbefunde weiter optimieren; keine pauschalen Caches, Hintergrunddienste oder Zusatzabhängigkeiten ohne nachgewiesenen Nutzen.
+* Abnahme: vor/nach jeder technischen Änderung unter vergleichbaren Bedingungen messen, TTID und TTFD sowie sichtbaren Übergang und Nutzbarkeit dokumentieren. Alle Funktionen, Offline-Nutzung, grafische Qualität, Animationen, Audio, Zugänglichkeit und Datenschutz erhalten; Regressionen verhindern. Keine ungemessenen Geschwindigkeitsversprechen.
+
+**Status:** geplant; keine Implementierung, keine neuen Messungen. Detaillierte Performance-Messungen ausdrücklich vertagt.
 
 ## Vorbereitung der Einreichung im Juni
 
