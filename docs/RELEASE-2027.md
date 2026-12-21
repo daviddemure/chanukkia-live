@@ -59,6 +59,19 @@ Akzeptanzkriterien:
 * Laut lokalem QA-Protokoll: Browserregressionen einschließlich sechs Sprachen und acht Festabenden, sechs JVM-Tests, Debug-Build, Lint, Medien- und APK-Prüfung bestanden. Der Herausgeber meldet für 5.0.0 keine gefundenen Fehler. Systematische Geräteabnahme für 5.0.1, TalkBack, Android-Schriftgröße, Rotation und Erstnutzerziel stehen aus.
 * Status: private Entwicklungsversion 5.0.1, kein öffentlicher App-Release. Der öffentlich baubare Quellstand bleibt 4.8.2, bis Änderungen und Medien für einen bereinigten öffentlichen Checkout geprüft sind. Sprachgerechte Lautschrift, Niederländisch und Kerzenfarben bleiben eigenständige offene Aufgaben.
 
+### Fehlerkorrektur: Systemdesign (P1)
+
+**Gemeldet am 21. Dezember 2026 für 5.0.1:** Bei gewähltem Farbschema „System“ bleibt die App dunkel, obwohl das Android-Gerät ein helles Design verwendet. Vorgeschlagene Zielversion: 5.0.2, gemeinsam mit dem Splashscreen. Ursache auf dem Gerät noch nicht bestätigt; bei der Umsetzung insbesondere das native Aktivitätstheme und die WebView-Systemfarberkennung prüfen.
+
+Akzeptanzkriterien:
+* Bei frischer Installation ohne gespeicherte Designwahl bleibt „Dunkel“ die feste App-Vorgabe, unabhängig vom Android-Gerätedesign.
+* Die explizite Auswahl „System“ folgt dem tatsächlichen Android-Systemdesign (hell oder dunkel), auch bei Änderungen während der Nutzung beziehungsweise nach Wiederaufnahme und Neustart.
+* Die expliziten Optionen „Hell“, „Dunkel“ und „Tiefdunkel (AMOLED)“ bleiben unabhängig vom Gerätedesign unverändert. Gespeicherte Designwahl bei Updates und Backup/Restore respektieren.
+* Hauptansicht, Einstellungen, Dialoge, native Bildschirmränder und Übergang vom Splashscreen konsistent darstellen; keine sichtbaren falschen Designzustände oder weißen Zwischenbilder beim Start.
+* Auf physischem Android-Gerät beide Systemzustände, Umschalten, Erstinstallation, Update, Wiederaufnahme und Rotation prüfen; automatisierte Regression der vier Designoptionen ergänzen.
+
+Status: gemeldet, Behebung und Geräteabnahme offen.
+
 ## Personalisierung: Kerzenfarben (P2, Konzept offen)
 
 **Anforderung vom 20. Dezember 2026:** Die vorhandenen weißen Kerzen sollen durch wählbare Farbvarianten ergänzt werden. Gewünscht sind insbesondere ein schönes dunkles Blau und eine bunte Zusammenstellung mit Rot, Blau, Gelb und Grün.
