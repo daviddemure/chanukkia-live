@@ -17,7 +17,7 @@ Die aktive öffentliche Entwicklung wird anhand echter Änderungen, öffentliche
 
 **Anforderung vom 20. Dezember 2026:** Die drei Brachot und HaNerot Halalu erhalten jeweils eine an die Lesekonventionen der unterstützten Oberflächensprache angepasste Aussprachehilfe. Die bisher vorhandene ukrainische kyrillische Fassung wird dabei ebenfalls fachlich überprüft. Für Hebräisch bleibt der Originaltext maßgeblich; die optionale Umschrift muss verständlich und konsistent sein.
 
-**Zieltermin:** März bis April 2027, vor der Vorbereitung der F-Droid-Einreichung.
+**Status am 21. Dezember 2026:** Die sprachgerechte Lautschrift ist im privaten Teststand 5.0.2 (Versionscode 41) für DE, EN, FR, ES, UK und NL sowie als optionale lateinische HE-Fassung implementiert. Der Herausgeber bestätigt die deutsche Pilotfassung, den Noa-Abgleich und die Funktion der Transliteration; weitere Sprachen wurden ohne separate persönliche Abnahme umgesetzt. Automatik, unabhängige Sprachwahl, Betonungshilfe im Lernmodus und Regressionstests sind dokumentiert. Originaltexte und Audio bleiben unverändert. Die vollständige niederländische Oberfläche fehlt weiterhin; umfassende Geräte- und Sprachabnahme bleibt offen.
 
 Akzeptanzkriterien:
 * Deutsch, Englisch, Französisch, Spanisch, Ukrainisch und Niederländisch nutzen jeweils geeignete Schreibkonventionen für die hebräischen Laute; die hebräische Ansicht verwendet den Originaltext und bei Bedarf eine konsistente optionale Umschrift.
@@ -30,7 +30,7 @@ Akzeptanzkriterien:
 
 **Anforderung vom 20. Dezember 2026:** Niederländisch (Sprachcode `nl`) wird als siebte vollständig unterstützte Sprache ergänzt.
 
-**Zieltermin:** März bis April 2027, gemeinsam mit der sprachgerechten Lautschrift.
+**Status am 21. Dezember 2026:** Niederländische Aussprachehilfe bereits in 5.0.2 verfügbar; die App-Oberfläche unterstützt weiterhin sechs Sprachen. Die vollständige niederländische Lokalisierung wird als nächstes separates Arbeitspaket vorgezogen. Vorgeschlagene Zielversion: 5.0.3. Kein erneutes Erstellen der bereits implementierten Lautschrift erforderlich; automatische Auswahl bei niederländischer App-Sprache integrieren und prüfen.
 
 Akzeptanzkriterien:
 * Niederländisch ist im Sprachmenü und bei niederländischer Systemsprache verfügbar.
@@ -61,7 +61,7 @@ Akzeptanzkriterien:
 
 ### Fehlerkorrektur: Systemdesign (P1)
 
-**Gemeldet am 21. Dezember 2026 für 5.0.1:** Bei gewähltem Farbschema „System“ bleibt die App dunkel, obwohl das Android-Gerät ein helles Design verwendet. Vorgeschlagene Zielversion: 5.0.2, gemeinsam mit dem Splashscreen. Ursache auf dem Gerät noch nicht bestätigt; bei der Umsetzung insbesondere das native Aktivitätstheme und die WebView-Systemfarberkennung prüfen.
+**Gemeldet am 21. Dezember 2026 für 5.0.1:** Bei gewähltem Farbschema „System“ bleibt die App dunkel, obwohl das Android-Gerät ein helles Design verwendet. Vorgeschlagene Zielversion: 5.0.4, gemeinsam mit dem Splashscreen (5.0.2 wurde für Transliteration verwendet). Ursache auf dem Gerät noch nicht bestätigt; bei der Umsetzung insbesondere das native Aktivitätstheme und die WebView-Systemfarberkennung prüfen.
 
 Akzeptanzkriterien:
 * Bei frischer Installation ohne gespeicherte Designwahl bleibt „Dunkel“ die feste App-Vorgabe, unabhängig vom Android-Gerätedesign.
@@ -91,16 +91,16 @@ Vorgeschlagene Priorität: P2 (optionale visuelle Erweiterung). Konkrete Zielver
 
 | Arbeitspaket | Priorität | Aufwand (geschätzt) | Zielversion |
 | --- | --- | --- | --- |
-| Nativer Android-Splashscreen | P1 (hoch) | Gering | 5.0.2 |
-| Sanfter Übergang zur fertigen Hauptansicht | P1 (hoch) | Gering | 5.0.2 |
-| Kaltstartmessungen und Ursachenanalyse | P1 (hoch) | Mittel | 5.0.3 (Messphase, kein eigener Release nötig) |
+| Nativer Android-Splashscreen | P1 (hoch) | Gering | 5.0.4 |
+| Sanfter Übergang zur fertigen Hauptansicht | P1 (hoch) | Gering | 5.0.4 |
+| Kaltstartmessungen und Ursachenanalyse | P1 (hoch) | Mittel | Nach 5.0.4 (Messphase, kein eigener Release nötig) |
 | Renderingoptimierung und Priorisierung der Hauptansicht | P1 (hoch) | Mittel | 5.1.0 |
 | Bedarfsgerechte Initialisierung | P2 (mittel) | Mittel | 5.1.0 |
 | Weiterführende WebView-Optimierung | P2 (mittel) | Mittel | 5.1.1, sofern Messbefunde dies rechtfertigen |
 
-Versionszuordnung als Planungsvorschlag ab dem Teststand 5.0.1; keine Festlegung anderer Arbeitspakete auf diese Versionsnummern. Splashscreen kurzfristig in der nächsten regulären Entwicklungsversion, Messphase zu einem späteren Zeitpunkt, technische Optimierung erst nach Baseline und Ursachenanalyse, möglichst bis April 2027 vor der F-Droid-Vorbereitung.
+Versionszuordnung als aktualisierter Planungsvorschlag ab dem Transliterationstest 5.0.2; keine Festlegung anderer Arbeitspakete auf diese Versionsnummern. Splashscreen kurzfristig nach dem separaten Niederländisch-Arbeitspaket, Messphase zu einem späteren Zeitpunkt, technische Optimierung erst nach Baseline und Ursachenanalyse, möglichst bis April 2027 vor der F-Droid-Vorbereitung.
 
-### 5.0.2: kurzfristige visuelle Verbesserung
+### 5.0.4: kurzfristige visuelle Verbesserung
 
 * Nativer Android-Splashscreen mit dunklem Hintergrund passend zum Standarddesign, zentriertem vorhandenem App-Symbol und warmen goldenen Akzenten.
 * Kurzer sanfter Übergang erst bei stabil dargestellter Hauptansicht beziehungsweise tatsächlichem Onboarding bei Erstinstallation; keine sichtbare Abfolge einzelner UI-Elemente, kein weißer Zwischenbildschirm.
@@ -109,7 +109,7 @@ Versionszuordnung als Planungsvorschlag ab dem Teststand 5.0.1; keine Festlegung
 
 ### Spätere Messphase und technische Optimierungen
 
-* 5.0.3: reproduzierbare Kaltstartmessungen auf unterschiedlichen physischen Android-Geräten (auch schwächerem Gerät); Vergleich von 5.0.1 und Splashscreen-Stand. TTID (Time to Initial Display) und TTFD (Time to Full Display) erfassen, tatsächliche Nutzbarkeit der Hauptansicht separat nachweisen; Splashscreen darf Werte nicht bloß optisch kaschieren. Messbedingungen, Wiederholungen und Streuung dokumentieren; tatsächliche und wahrgenommene Performance getrennt bewerten.
+* Nach 5.0.4: reproduzierbare Kaltstartmessungen auf unterschiedlichen physischen Android-Geräten (auch schwächerem Gerät); Vergleich von 5.0.1 und Splashscreen-Stand. TTID (Time to Initial Display) und TTFD (Time to Full Display) erfassen, tatsächliche Nutzbarkeit der Hauptansicht separat nachweisen; Splashscreen darf Werte nicht bloß optisch kaschieren. Messbedingungen, Wiederholungen und Streuung dokumentieren; tatsächliche und wahrgenommene Performance getrennt bewerten.
 * 5.1.0: redundante Renderingvorgänge nach Profiling vermeiden; sichtbare Hauptansicht priorisieren. Kalender, Wissensbereich, Einstellungen und Audiodateien bedarfsgerecht initialisieren beziehungsweise laden. Kerzenanimationen und Bewegungssensoren effizient und lebenszyklusgerecht initialisieren. Erinnerungen, gespeicherte Einstellungen sowie erforderliche Daten dürfen nicht verzögert oder beeinträchtigt werden.
 * 5.1.1: WebView-Start anhand der Messbefunde weiter optimieren; keine pauschalen Caches, Hintergrunddienste oder Zusatzabhängigkeiten ohne nachgewiesenen Nutzen.
 * Abnahme: vor/nach jeder technischen Änderung unter vergleichbaren Bedingungen messen, TTID und TTFD sowie sichtbaren Übergang und Nutzbarkeit dokumentieren. Alle Funktionen, Offline-Nutzung, grafische Qualität, Animationen, Audio, Zugänglichkeit und Datenschutz erhalten; Regressionen verhindern. Keine ungemessenen Geschwindigkeitsversprechen.
@@ -137,7 +137,7 @@ Versionszuordnung als Planungsvorschlag ab dem Teststand 5.0.1; keine Festlegung
 | M4: Vergleich und Architekturentscheidung | Frühestens Oktober bis November 2027, bei Release-Konflikten nach der Veröffentlichung | Reproduzierbare Benchmarks, visuelle Abnahme, Aufwandsschätzung und dokumentierter Architekturentscheid mit Empfehlung. |
 | M5: Optionale Migration | Frühestens nach Freigabe und stabiler erster Veröffentlichung; mögliche Version 6.0 | Separate Beauftragung, Pilot und Migrationsplan, Datenkompatibilität, Rückfallstrategie und vollständige Regressionstests. Kein verbindlicher Release-Termin. |
 
-Abhängigkeit: Arbeitspaket Startperformance und Splashscreen (insbesondere objektive Messung ab 5.0.3 und Optimierungen in 5.1.x). F-Droid-Vorbereitung, Stabilität, Datenschutz, religiöse Korrektheit und laufende Fehlerbehebung haben Vorrang. Bei Ressourcenknappheit Studienmeilensteine verschieben statt den Veröffentlichungspfad zu gefährden.
+Abhängigkeit: Arbeitspaket Startperformance und Splashscreen (insbesondere objektive Messung nach 5.0.4 und Optimierungen in 5.1.x). F-Droid-Vorbereitung, Stabilität, Datenschutz, religiöse Korrektheit und laufende Fehlerbehebung haben Vorrang. Bei Ressourcenknappheit Studienmeilensteine verschieben statt den Veröffentlichungspfad zu gefährden.
 
 ### Vergleichsmethodik und Bewertung
 
