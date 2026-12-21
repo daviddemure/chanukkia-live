@@ -2,6 +2,13 @@
 
 Die folgenden Einträge dokumentieren private Entwicklungsstände. Sie sind keine veröffentlichten Releases und nicht im öffentlichen Quellstand 4.8.2 enthalten.
 
+## 5.0.2 (Code 41), privater Transliterationstest
+
+* Sprachspezifische Lautschrift für vier Gebete in DE, EN, FR, ES, UK und NL sowie optionale lateinische HE-Fassung; hebräische Originaltexte und Audioassets unverändert.
+* Optionale Auswahl unabhängig von der Oberflächensprache, Auto folgt der App-Sprache; Betonungshilfe im Lernmodus, lokale Speicherung und Backup.
+* Deutsche Pilotfassung und Noa-Abgleich vom Herausgeber bestätigt; weitere Fassungen ohne gesonderte persönliche Abnahme umgesetzt. Browser-, Debug-Build-, JVM- und APK-Prüfungen laut lokalem QA-Protokoll bestanden.
+* Niederländische Oberfläche, Splashscreen und Systemdesign-Korrektur stehen noch aus; private Testversion, vollständige Geräteabnahme offen.
+
 ## 5.0.1 (Code 40), privater Navigationstest
 
 * Unter Darstellung optional ausblendbare untere Navigationsleiste; standardmäßig bleibt sie sichtbar. Eine Drei-Punkte-Schaltfläche öffnet die bestehenden vier Tabs temporär. Auswahl, Außenberührung, Escape und Zurück schließen die Leiste.
