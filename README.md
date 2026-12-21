@@ -6,7 +6,7 @@ Chanukkia Live begleitet die acht Chanukka-Abende mit einer virtuellen Chanukkia
 
 Der [Release-Plan für Chanukka 2027](docs/RELEASE-2027.md) enthält den Entwicklungsfahrplan und die Vorbereitung für F-Droid.
 
-**Entwicklungsstand (20. Dezember 2026):** Der neueste private Teststand ist 5.0.1 (Code 40) mit überarbeiteter Benutzerführung und optional kompakter Navigation. Der öffentliche Quellstand ist weiterhin 4.8.2. Fortschritt und ausstehende Abnahmen sind im [Versionsverlauf](CHANGELOG.md) und im Release-Plan dokumentiert. Die privaten Test-APKs sind keine öffentlichen Releases.
+**Entwicklungsstand (21. Dezember 2026):** Der neueste private Teststand ist 5.0.2 (Code 41) mit sprachgerechter Lautschrift und den bisherigen UX-Verbesserungen. Niederländische Lautschrift ist vorhanden, die vollständige niederländische Oberfläche ist als nächster Schritt geplant. Der öffentliche Quellstand ist weiterhin 4.8.2. Fortschritt und ausstehende Abnahmen sind im [Versionsverlauf](CHANGELOG.md) und im Release-Plan dokumentiert. Die privaten Test-APKs sind keine öffentlichen Releases.
 
 ## Lokal bauen
 
