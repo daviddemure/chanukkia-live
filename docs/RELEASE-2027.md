@@ -72,6 +72,29 @@ Akzeptanzkriterien:
 
 Status: gemeldet, Behebung und Geräteabnahme offen.
 
+## Globale Standortbestimmung und Kalenderpräzision (P1)
+
+**Anforderung vom 21. Dezember 2026:** Verlässliche, weltweit standortabhängige Chanukka-Zündzeiten für Hauptansicht, Kalender und Android-Erinnerungen, unabhängig von der eingestellten App-Sprache. Der aktuelle private Stand 5.0.2 berechnet astronomische Richtwerte bereits aus Breite, Länge, Datum und gewählter IANA-Zeitzone, einschließlich südlicher Breiten. Standortvorschläge beruhen bislang auf der Gerätezeitzone, nicht auf GPS. Aachen ist ein interner Ausgangswert; ohne bestätigten Standort dürfen keine vermeintlich lokalen Zeiten angezeigt oder Erinnerungen geplant werden.
+
+**Vorgeschlagene Zielversion:** 5.0.5 nach Niederländisch (5.0.3) und Splashscreen/Systemdesign (5.0.4). Validierung spätestens im März/April 2027 vor der F-Droid-Vorbereitung. Hohe Priorität gegenüber kosmetischen Erweiterungen.
+
+### Arbeitspakete
+
+* Standortwahl und Anzeige: Offene Standortbestätigung in Kalender und Hauptansicht einheitlich beachten, ausgewählten Ort und Zeitzone transparent anzeigen. Manuelle Koordinaten und Ortsauswahl erhalten; unabhängige Sprachwahl. Keine stillschweigende Bestätigung eines Standardorts.
+* Optionale Geräteortung: freiwillige Standortfreigabe bei ausdrücklicher Nutzeraktion, möglichst nur im Vordergrund; manuelle Alternative bei verweigerter Berechtigung, fehlender Genauigkeit oder nicht verfügbarem Standort. Keine dauerhafte Hintergrundortung, keine Standortübermittlung oder Internetpflicht.
+* Offline-Ortsdaten: weltweite, sinnvoll erweiterbare Stadtdatenbank (einschließlich Südhalbkugel) mit Koordinaten und gültigen IANA-Zeitzonen, lizenzgeprüfte Datenquellen und dokumentierte Aktualisierung. Koordinaten und Zeitzone konsistent zuordnen; bei unklarer Zuordnung bestätigen lassen statt aus der Sprache oder der Zeitzone einen exakten Standort abzuleiten.
+* Kalenderlogik: alle acht lokalen Festabende, Sonnenuntergang, Nachtbeginn, Freitag-Vorlauf und Samstag-Regel anhand einer einheitlichen Berechnung darstellen. Lokale Daten, Sommerzeit, Jahreswechsel und internationale Datumsgrenze korrekt berücksichtigen; religiöse Traditionen und astronomische Näherungen klar kennzeichnen. Polarregionen oder nicht erreichbare Sonnenstände als Sonderfall ohne erfundene Zeiten behandeln; fachlich geeignete Hinweise und alternative Vorgehensweisen gesondert klären.
+* Reisen und Änderungen: Orts- und Zeitzonenwechsel beim Öffnen bzw. Wiederaufnehmen erkennen, Standortvorschlag nur nach Bestätigung übernehmen; bei gewollter fester Ortswahl diese respektieren. Kalender, Countdown, aktuelle Festnacht und native Alarmplanung konsistent aktualisieren und veraltete Alarme verwerfen. Keine Hintergrundortung zur Aktualisierung erzwingen.
+
+### Qualitätssicherung
+
+* Reproduzierbare Tests mit mindestens Aachen/Berlin, Jerusalem, New York, Sydney, Buenos Aires und einem hohen Breitengrad; zusätzlich Standorte an der Datumsgrenze und Zeitpunkte nahe Tages- und Jahreswechsel. Unterschiedliche App-Sprachen bei identischen Koordinaten und Zeitzonen müssen dieselben Zeitpunkte ergeben.
+* Alle acht Festabende mit entsprechenden lokalen Zeiten, Sommerzeitwechsel, manuelle Wahl, unbestätigten Ort, Reise/Zeitzonenwechsel, fehlende Standortberechtigung und Erinnerungen bei geschlossener App abnehmen. Kein Alarm für ungültige oder nicht berechenbare Zeiten.
+* Astronomische Ergebnisse anhand unabhängiger Referenzdaten prüfen; Zündzeitregeln und Sonderfälle anhand zuverlässiger jüdischer Kalender und fachkundiger Quellen überprüfen. Toleranzen für astronomische Abweichungen vor der Abnahme festlegen, abweichende Minhagim getrennt dokumentieren. Keine feste religiöse Gültigkeit astronomischer Richtwerte behaupten.
+* Akzeptanz: richtige lokale Zeit in sämtlichen betroffenen Ansichten und Erinnerungen, sprachunabhängig, offline, datenschutzfreundlich und ohne Regressionen; Geräteprüfung und dokumentierte Referenzvergleiche vor Veröffentlichung.
+
+**Status:** geplant; keine Codeänderung oder weltweite Validierung durchgeführt.
+
 ## Personalisierung: Kerzenfarben (P2, Konzept offen)
 
 **Anforderung vom 20. Dezember 2026:** Die vorhandenen weißen Kerzen sollen durch wählbare Farbvarianten ergänzt werden. Gewünscht sind insbesondere ein schönes dunkles Blau und eine bunte Zusammenstellung mit Rot, Blau, Gelb und Grün.
