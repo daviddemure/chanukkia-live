@@ -45,4 +45,6 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/chanukkia-browser"
           "$RUNNER_TEMP/chanukkia-browser/bin/python" -m pip install playwright==1.66.0
-          "$RUNNER_TEMP/chanukkia-browser/bin/python" tests/browser.py
+          for test in browser appearance components adaptive; do
+            "$RUNNER_TEMP/chanukkia-browser/bin/python" "tests/$test.py"
+          done

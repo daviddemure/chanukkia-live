@@ -1,6 +1,8 @@
 <resources>
+    <color name="app_shell_surface">#15171C</color>
+    <color name="app_shell_accent">#D6B477</color>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#151417</item>
-        <item name="android:colorAccent">#FFDB91</item>
+        <item name="android:windowBackground">@color/app_shell_surface</item>
+        <item name="android:colorAccent">@color/app_shell_accent</item>
     </style>
 </resources>

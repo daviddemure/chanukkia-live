@@ -1,6 +1,14 @@
 # Versionsverlauf
 
-Die folgenden Einträge dokumentieren private Entwicklungsstände. Sie sind keine veröffentlichten Releases und nicht im öffentlichen Quellstand 4.8.2 enthalten.
+## 5.0.8 · Code 47 · Designsystem 2.0
+
+- Einheitliche UI-Tokens, warme Messing-Markenfarben, eigenständige Gebetsstile und OLED-Design.
+- Separat speicherbare Akzentwahl mit Android-Systemfarbe, neun Vorgaben, Farbwähler und interaktiver Vorschau.
+- Einheitliche Buttons, Symbolik, Touch-Flächen, Dialoge und Navigation. Play und Stop stehen auch bei HaNerot Halalu an der Überschrift. Grußkarten lassen sich über die Android-Teilen-Auswahl weitergeben.
+- Adaptive Layouts für schmale Smartphones, größere Displays und vergrößerte Systemschrift. Auswahlwerte und lange Beschriftungen brechen um.
+- Niederländische Oberfläche ergänzt und vorhandene Sprachen nachgeführt. Hebräische Ansichten verwenden RTL mit stabiler physischer Kerzenreihenfolge.
+
+Die Einträge 5.0.0 bis 5.0.2 dokumentieren frühere private Teststände.
 
 ## 5.0.2 (Code 41), privater Transliterationstest
 

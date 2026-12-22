@@ -8,8 +8,8 @@ RepoType: git
 Repo: https://github.com/daviddemure/chanukkia-live.git
 
 Builds:
-  - versionName: 4.8.2
-    versionCode: 28
+  - versionName: 5.0.8
+    versionCode: 47
     commit: REPLACE_WITH_REVIEWED_COMMIT
     subdir: app
     gradle:
@@ -17,5 +17,5 @@ Builds:
 
 AutoUpdateMode: None
 UpdateCheckMode: None
-CurrentVersion: 4.8.2
-CurrentVersionCode: 28
+CurrentVersion: 5.0.8
+CurrentVersionCode: 47

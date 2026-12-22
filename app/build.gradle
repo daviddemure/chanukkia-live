@@ -11,8 +11,8 @@ android {
         applicationId = 'de.chanukkia.live'
         minSdk = 24
         targetSdk = 36
-        versionCode = 28
-        versionName = '4.8.2'
+        versionCode = 47
+        versionName = '5.0.8'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
     }
     buildTypes {

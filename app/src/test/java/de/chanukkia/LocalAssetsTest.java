@@ -4,8 +4,17 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 public class LocalAssetsTest {
-    @Test public void servesBundledMedia() {
+    @Test public void servesBundledAssets() {
         assertEquals("text/html", LocalAssets.mime(LocalAssets.HOME));
+        assertEquals("text/css", LocalAssets.mime(LocalAssets.ORIGIN + "design-tokens.css"));
+        assertEquals("text/css", LocalAssets.mime(LocalAssets.ORIGIN + "ui.css"));
+        assertEquals("text/javascript", LocalAssets.mime(LocalAssets.ORIGIN + "appearance.js"));
+        assertEquals("text/css", LocalAssets.mime(LocalAssets.ORIGIN + "components.css"));
+        assertEquals("text/javascript", LocalAssets.mime(LocalAssets.ORIGIN + "components.js"));
+        assertEquals("text/css", LocalAssets.mime(LocalAssets.ORIGIN + "adaptive.css"));
+        assertEquals("text/javascript", LocalAssets.mime(LocalAssets.ORIGIN + "adaptive.js"));
+        assertEquals("text/javascript", LocalAssets.mime(LocalAssets.ORIGIN + "localization.js"));
+        assertNull(LocalAssets.mime(LocalAssets.SHARE_CARD));
         assertEquals("audio/wav", LocalAssets.mime(LocalAssets.ORIGIN + "hanerot-halalu.wav"));
         assertEquals("audio/mp4", LocalAssets.mime(LocalAssets.ORIGIN + "maoz-tzur.m4a"));
     }

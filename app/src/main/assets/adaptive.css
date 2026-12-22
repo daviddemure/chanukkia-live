@@ -1,0 +1,173 @@
+/* Reflow from available inline size and actual text, including native font zoom. */
+:root {
+    --header-inset: var(--size-control);
+    --navigation-inset: var(--size-nav);
+    --control-column: 11rem;
+}
+html {
+    scroll-padding-block-start: calc(var(--header-inset) + var(--space-8));
+    scroll-padding-block-end: calc(var(--navigation-inset) + var(--space-8));
+}
+body { overflow-wrap: anywhere; }
+main { padding-block-end: calc(var(--navigation-inset) + var(--space-24)); }
+main > section, .panel, .bracha, details, .setting, .dialog-content, .dialog-header,
+.moreActions43, .rowbuttons, .actions, .card-actions, .brachaHead43, .detailBody43,
+.calendarrow, #mode470, .music-player, .accent-preview, header > :first-child { min-inline-size: 0; }
+.panel, .bracha, details { max-inline-size: 100%; }
+:where(h1,h2,h3,p,label,summary,.select-value,.category-label,.archive-row) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+button, .button { white-space: normal; hyphens: auto; }
+:where([lang="he"], [dir="rtl"]) { hyphens: none; }
+.bracha p.hebrew {
+    word-break: normal;
+    overflow-wrap: break-word;
+    unicode-bidi: isolate;
+}
+.translit, .translation, .translation43 p { unicode-bidi: isolate; overflow-wrap: break-word; }
+.brachaHead43 h3 { min-width: 0; }
+#mode470 { flex-wrap: wrap; gap: var(--space-8); }
+#mode470 span { flex: 1 1 min(100%, var(--control-column)); }
+#mode470 button { flex: 0 1 auto; }
+.actions > button:not(.icon-button), .rowbuttons > button:not(.icon-button),
+.switches > button, #onboardFormats470 > button, .detailBody43 > button {
+    flex: 1 1 min(100%, var(--control-column));
+}
+#next { min-inline-size: 100%; }
+#onboardFormats470 { display: flex; flex-wrap: wrap; }
+.calendarrow { align-items: flex-start; }
+.calendarrow > :first-child {
+    flex: 1 1 min(100%, 7rem);
+    min-inline-size: 0;
+    align-self: center;
+}
+.calendarrow > button { flex: 0 1 auto; }
+.year { display: flex; justify-content: center; flex-wrap: nowrap; gap: var(--space-4); }
+.year > .select-field { flex: 0 1 auto; inline-size: auto; min-inline-size: min(100%, 5rem); }
+.year .select-value { direction: ltr; text-align: center; }
+.detailBody43 .year,
+#calendarYears43 { inline-size: fit-content; max-inline-size: 100%; }
+input[type="number"], input[type="time"], input[type="text"], input[type="search"], textarea {
+    min-inline-size: var(--size-touch);
+}
+.setting input[type="text"], .setting input[type="number"], .setting input[type="time"] {
+    flex: 0 1 auto;
+}
+.setting input[type="number"] { max-inline-size: min(100%, 9rem); }
+.setting input[type="text"], .setting input[type="time"] { max-inline-size: 100%; }
+
+/* The real native select covers its entire reflowing caption and retains its accessible label. */
+.select-field {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-inline-size: var(--size-touch);
+    min-block-size: var(--size-touch);
+    max-inline-size: 100%;
+    padding: var(--space-8) var(--space-12);
+    border: var(--size-outline) solid var(--outline);
+    border-radius: var(--shape-large);
+    background: var(--surface-field);
+    color: var(--on-surface);
+}
+.select-value {
+    flex: 1;
+    min-inline-size: 0;
+    white-space: normal;
+    unicode-bidi: isolate;
+}
+.select-field::after {
+    content: "";
+    flex: 0 0 var(--size-icon-small);
+    block-size: var(--size-icon-small);
+    background: currentColor;
+    -webkit-mask: var(--disclosure-icon) center / contain no-repeat;
+    mask: var(--disclosure-icon) center / contain no-repeat;
+    pointer-events: none;
+}
+.select-field > select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100% !important;
+    block-size: 100%;
+    max-inline-size: none !important;
+    opacity: 0;
+    cursor: pointer;
+}
+.select-field:focus-within {
+    outline: var(--size-focus) solid var(--focus-ring);
+    outline-offset: var(--size-outline);
+}
+.setting > .select-field { flex: 1 1 min(100%, var(--control-column)); }
+.setting select { text-overflow: clip; }
+.setting:has(.select-field) > label { flex: 1 1 min(100%, 7rem); }
+#settings .accent-settings .setting:has(.select-field) > label { min-width: 0; }
+@media (forced-colors: active) {
+    .select-field::after { background: ButtonText; forced-color-adjust: none; }
+}
+.ui-dialog { overscroll-behavior: contain; }
+.ui-dialog h2, .dialog-content > *, .setting-category > div { max-inline-size: 100%; }
+.ui-dialog .actions { margin-block-start: var(--space-12); }
+.setting:has(input[role="switch"]) > label {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--size-touch);
+    cursor: pointer;
+}
+.setting-category > summary { min-inline-size: var(--size-touch); }
+.app-navigation {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, var(--size-nav-item)));
+}
+.app-navigation button { max-inline-size: 100%; height: auto; }
+.app-navigation button > span {
+    flex: none;
+    inline-size: min(100%, var(--size-control));
+    min-block-size: var(--size-indicator);
+}
+.app-navigation button::before { pointer-events: none; }
+.snack {
+    inset-block-end: calc(var(--navigation-inset) + var(--space-8));
+    max-inline-size: min(calc(100% - 2 * var(--space-16)), var(--size-content));
+    inline-size: max-content;
+}
+@media (max-width: 470px) {
+    :root[data-large-text] .app-navigation { grid-template-columns: repeat(2, minmax(0, var(--size-nav-item))); }
+    :root[data-large-text] .app-navigation button { min-block-size: var(--size-nav); }
+    :root[data-large-text] .app-navigation button > span {
+        inline-size: var(--size-indicator);
+        border-radius: var(--shape-large);
+    }
+    :root[data-large-text]:not([data-compact-landscape]) { scroll-padding-block-start: var(--space-8); }
+    :root[data-large-text]:not([data-compact-landscape]) header { position: relative; }
+    :root[data-large-text] .nights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+:root[data-compact-landscape] { scroll-padding-block: 0; }
+:root[data-compact-landscape] main {
+    padding: 0;
+    inline-size: 100%;
+    block-size: 100%;
+}
+:root[data-compact-landscape] #ritual .stage,
+body.reflect470 #stage {
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+
+.search-label { display: block; font-weight: var(--weight-label); margin-block-start: var(--space-12); }
+#search470 { margin-block-start: var(--space-4); }
+@media (max-width: 370px) {
+    :root[data-large-text]:not([data-compact-landscape]) header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+    }
+    :root[data-large-text] .header-actions {
+        grid-column: 1;
+        justify-self: end;
+    }
+}

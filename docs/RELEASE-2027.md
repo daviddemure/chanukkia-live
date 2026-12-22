@@ -30,6 +30,8 @@ Akzeptanzkriterien:
 
 **Anforderung vom 20. Dezember 2026:** Niederländisch (Sprachcode `nl`) wird als siebte vollständig unterstützte Sprache ergänzt.
 
+**Stand 5.0.8:** Die App-Oberfläche unterstützt Niederländisch. Die neuen niederländischen Gebetsübersetzungen warten auf eine sprachliche und fachliche Abnahme.
+
 **Status am 21. Dezember 2026:** Niederländische Aussprachehilfe bereits in 5.0.2 verfügbar; die App-Oberfläche unterstützt weiterhin sechs Sprachen. Die vollständige niederländische Lokalisierung wird als nächstes separates Arbeitspaket vorgezogen. Vorgeschlagene Zielversion: 5.0.3. Kein erneutes Erstellen der bereits implementierten Lautschrift erforderlich; automatische Auswahl bei niederländischer App-Sprache integrieren und prüfen.
 
 Akzeptanzkriterien:

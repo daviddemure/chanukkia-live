@@ -1,18 +1,21 @@
 """Run against bundled files in a clean browser context. Never use a personal profile."""
 import os
+import re
 from datetime import date, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 url = (root / "app/src/main/assets/index.html").as_uri()
+build_config = (root / "app/build.gradle").read_text(encoding="utf-8")
+version = re.search(r"versionName\s*=\s*'([^']+)'", build_config).group(1)
 out = root / "qa-output"
 out.mkdir(exist_ok=True)
 errors = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel=os.getenv("BROWSER_CHANNEL", "chrome"))
     print("Chrome", browser.version, flush=True)
-    for lang in ("de", "en", "he", "fr", "es", "uk"):
+    for lang in ("de", "en", "he", "fr", "es", "uk", "nl"):
         p = browser.new_page(locale=lang, viewport={"width": 390, "height": 844},
                              timezone_id="Europe/Berlin", device_scale_factor=2)
         p.set_default_timeout(12000)
@@ -30,6 +33,7 @@ with sync_playwright() as pw:
         for tab in js("[...tabs43,'settings']"):
             js("id=>tab(id)", tab)
             assert js("id=>!$(id).hidden", tab)
+        assert f" {version} · " in p.locator("#settingsVersion").inner_text()
         js("tab('ritual');prefs.muted=true;prefs.guided=false;night=8;render()")
         js("for (let i=0;i<9;i++) light()")
         assert js("state()===9")
